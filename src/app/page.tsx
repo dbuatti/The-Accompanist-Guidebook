@@ -140,7 +140,16 @@ export default async function Home() {
               {SITE_NAME}
             </span>
           </Link>
-          <nav className="flex items-center gap-3">
+          <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3">
+            <Link href="/#curriculum" className="hidden md:inline-flex items-center px-2 py-2 text-sm text-foreground/70 hover:text-primary transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none">
+              Curriculum
+            </Link>
+            <Link href="/guides" className="hidden md:inline-flex items-center px-2 py-2 text-sm text-foreground/70 hover:text-primary transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none">
+              Free guides
+            </Link>
+            <Link href="/#faq" className="hidden lg:inline-flex items-center px-2 py-2 text-sm text-foreground/70 hover:text-primary transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none">
+              FAQ
+            </Link>
             <Link
               href="/auth/sign-in"
               className="inline-flex items-center gap-2 border border-border bg-card/60 hover:border-primary/25 text-foreground/80 px-3 sm:px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
@@ -159,7 +168,7 @@ export default async function Home() {
       </header>
 
       {/* Hero */}
-      <main className="relative z-10 flex-1 flex flex-col items-center">
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 flex flex-col items-center outline-none">
         <div className="text-center space-y-8 max-w-3xl mx-auto px-6 pt-12 sm:pt-24">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/[0.06] border border-primary/10 text-primary text-[11px] font-semibold uppercase tracking-[0.15em] shadow-sm shadow-primary/[0.03]">
@@ -224,7 +233,7 @@ export default async function Home() {
                   <div className="group relative h-full p-6 rounded-2xl bg-card border border-border/60 overflow-hidden hover:border-primary/20 hover:shadow-lg hover:shadow-primary/[0.05] hover:-translate-y-1 transition-all duration-200">
                     <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex items-start justify-between mb-5">
-                      <div className="w-10 h-10 rounded-lg bg-primary/8 flex items-center justify-center border border-primary/10 transition-colors group-hover:bg-primary/10">
+                      <div className="w-10 h-10 rounded-lg bg-primary/[0.08] flex items-center justify-center border border-primary/10 transition-colors group-hover:bg-primary/10">
                         <item.icon className="w-4 h-4 text-primary" />
                       </div>
                       <span className="font-serif text-lg text-accent-bright font-semibold tabular-nums">{item.n}</span>
@@ -366,8 +375,9 @@ export default async function Home() {
                     <div className="absolute -bottom-10 -right-10 w-48 h-48 rounded-full bg-accent/20 blur-3xl" />
                     <Image
                       src="/headshot.jpeg"
-                      alt="Daniele Buatti"
+                      alt="Daniele Buatti, pianist, vocal coach and music director, at the piano"
                       fill
+                      sizes="(max-width: 768px) 300px, 300px"
                       className="object-cover"
                     />
                     <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-primary/40 to-transparent" />
@@ -439,7 +449,7 @@ export default async function Home() {
         </section>
 
         {/* FAQ — objections */}
-        <section id="faq" className="w-full py-20 sm:py-24">
+        <section id="faq" className="w-full py-20 sm:py-24 scroll-mt-20">
           <div className="max-w-3xl mx-auto px-6">
             <Reveal>
               <div className="flex items-center gap-3 justify-center mb-4">

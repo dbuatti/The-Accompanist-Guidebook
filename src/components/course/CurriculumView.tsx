@@ -59,7 +59,14 @@ export default function CurriculumView() {
               <div className="sm:text-right shrink-0">
                 <p className="text-sm font-medium text-primary">{overallPct}% complete</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{completedCount} of {totalLessons} lessons</p>
-                <div className="mt-2 h-1.5 w-full sm:w-40 rounded-full bg-primary/10 overflow-hidden">
+                <div
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={totalLessons}
+                  aria-valuenow={completedCount}
+                  aria-label={`Course progress: ${completedCount} of ${totalLessons} lessons complete`}
+                  className="mt-2 h-1.5 w-full sm:w-40 rounded-full bg-primary/10 overflow-hidden"
+                >
                   <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${overallPct}%` }} />
                 </div>
               </div>
@@ -122,6 +129,11 @@ export default function CurriculumView() {
       )}
 
       <div className="max-w-4xl mx-auto px-5 sm:px-8 pb-10 sm:pb-14 pt-6 space-y-8">
+        {content.length === 0 && (
+          <p className="rounded-2xl border border-border/40 bg-card/60 p-6 text-sm text-muted-foreground">
+            The curriculum is being prepared. Check back shortly — your modules will appear here.
+          </p>
+        )}
         {content.map((level, li) => {
           const accent = LEVEL_ACCENTS[li % LEVEL_ACCENTS.length];
           return (
@@ -149,7 +161,7 @@ export default function CurriculumView() {
                           {String(mod.moduleNumber ?? "").padStart(2, "0")}
                         </span>
                       </div>
-                      <h3 className={`text-base font-serif font-semibold flex-1 min-w-0 truncate ${isHidden ? "text-muted-foreground/60 italic" : "text-primary"}`}>
+                      <h3 className={`text-base font-serif font-semibold flex-1 min-w-0 ${isHidden ? "text-muted-foreground/60 italic" : "text-primary"}`}>
                         {formatModuleTitle(mod)}
                       </h3>
                       {isHidden ? (
@@ -176,8 +188,9 @@ export default function CurriculumView() {
                               <span className={`w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold shrink-0 ${done ? "bg-accent/20 text-accent-foreground" : `${accent.numBg} ${accent.numText}`}`}>
                                 {done ? <CheckCircle2 className="w-3 h-3" /> : i + 1}
                               </span>
-                              <span className="text-sm text-foreground/70 group-hover:text-primary transition-colors truncate flex-1 min-w-0">
+                              <span className="text-sm text-foreground/70 group-hover:text-primary transition-colors truncate flex-1 min-w-0" title={lesson.title}>
                                 {lesson.title}
+                                {done && <span className="sr-only"> (completed)</span>}
                               </span>
                             </Link>
                           );

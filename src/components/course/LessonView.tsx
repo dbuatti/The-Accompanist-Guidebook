@@ -37,25 +37,36 @@ export default function LessonView({ moduleSlug, lessonSlug }: { moduleSlug: str
       {/* Header */}
       <div className="border-b border-border/30 bg-gradient-to-b from-primary/[0.03] to-transparent">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 pt-5 sm:pt-7 pb-5">
-          <div className="flex items-center gap-1.5 mb-2 text-[11px] text-muted-foreground">
-            <Link href="/modules" className="hover:text-primary transition-colors">Curriculum</Link>
-            <span className="text-muted-foreground/40">/</span>
-            <Link
-              href={`/modules/${module.slug}`}
-              className="hover:text-primary transition-colors truncate"
-            >
-              {formatModuleTitle(module)}
-            </Link>
-            <span className="text-muted-foreground/40">/</span>
-            <span className="shrink-0">Lesson {lessonIndex + 1} of {lessons.length}</span>
-          </div>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex items-center gap-1.5 mb-2 text-[11px] text-muted-foreground list-none p-0 m-0">
+              <li><Link href="/modules" className="hover:text-primary transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none">Curriculum</Link></li>
+              <li aria-hidden="true" className="text-muted-foreground/40">/</li>
+              <li className="min-w-0">
+                <Link
+                  href={`/modules/${module.slug}`}
+                  className="hover:text-primary transition-colors truncate block rounded focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
+                >
+                  {formatModuleTitle(module)}
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-muted-foreground/40">/</li>
+              <li aria-current="page" className="shrink-0">Lesson {lessonIndex + 1} of {lessons.length}</li>
+            </ol>
+          </nav>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
               <h1 className="text-xl sm:text-2xl font-serif font-bold text-primary leading-tight">{lesson.title}</h1>
               {isLoggedIn && lessons.length > 0 && (
                 <div className="mt-3 flex items-center gap-2.5 max-w-xs">
-                  <div className="flex-1 h-1.5 rounded-full bg-primary/10 overflow-hidden">
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={lessons.length}
+                    aria-valuenow={moduleDone}
+                    aria-label={`Module progress: ${moduleDone} of ${lessons.length} lessons complete`}
+                    className="flex-1 h-1.5 rounded-full bg-primary/10 overflow-hidden"
+                  >
                     <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${modulePct}%` }} />
                   </div>
                   <span className="text-[11px] font-medium text-muted-foreground shrink-0 tabular-nums">
@@ -120,7 +131,7 @@ export default function LessonView({ moduleSlug, lessonSlug }: { moduleSlug: str
                   rel="noopener noreferrer"
                   className="flex items-center gap-4 p-4 bg-card/70 border border-border/30 rounded-2xl hover:bg-card hover:border-primary/15 transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-primary/8 flex items-center justify-center shrink-0 border border-primary/10">
+                  <div className="w-10 h-10 rounded-xl bg-primary/[0.08] flex items-center justify-center shrink-0 border border-primary/10">
                     <ExternalLink className="w-4 h-4 text-primary" />
                   </div>
                   <div className="min-w-0">
@@ -147,7 +158,7 @@ export default function LessonView({ moduleSlug, lessonSlug }: { moduleSlug: str
         )}
 
         {/* Prev / Next */}
-        <div className="mt-8 grid sm:grid-cols-2 gap-3 sm:gap-4">
+        <nav aria-label="Previous and next lesson" className="mt-8 grid sm:grid-cols-2 gap-3 sm:gap-4">
           {prev ? (
             <Link
               href={prev.href}
@@ -181,7 +192,7 @@ export default function LessonView({ moduleSlug, lessonSlug }: { moduleSlug: str
               <span className="text-sm font-serif font-semibold text-primary">You&apos;ve reached the end!</span>
             </div>
           )}
-        </div>
+        </nav>
 
       </div>
     </div>

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { BookOpen, Feather, Layers, LogOut, Menu, Music, Settings, Shield } from "lucide-react";
 import { SITE_NAME } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -62,6 +62,7 @@ export default function CourseHeader({
         </Link>
 
         <div className="flex items-center gap-1 shrink-0">
+          <nav aria-label="Course sections" className="contents">
           <Link href="/modules" className={navClass(active === "modules")} aria-current={active === "modules" ? "page" : undefined}>
             Curriculum
           </Link>
@@ -71,6 +72,7 @@ export default function CourseHeader({
           <Link href="/welcome" className={navClass(active === "welcome")} aria-current={active === "welcome" ? "page" : undefined}>
             <Feather className="w-3.5 h-3.5" /> Welcome
           </Link>
+          </nav>
 
           {rightSlot}
 
@@ -116,10 +118,11 @@ export default function CourseHeader({
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[min(20rem,calc(100vw-2rem))] p-0 flex flex-col">
-              <div className="px-5 py-4 border-b border-border/20 flex items-center justify-between">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <div className="px-5 py-4 border-b border-border/20 flex items-center justify-between" aria-hidden="true">
                 <span className="font-serif font-semibold text-primary">Menu</span>
               </div>
-              <nav className="flex-1 p-3 space-y-1" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
+              <nav aria-label="Course menu" className="flex-1 p-3 space-y-1" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
                 <Link href="/modules" className={mobileNavClass(active === "modules")} aria-current={active === "modules" ? "page" : undefined}>
                   <Layers className="w-4 h-4" /> Curriculum
                 </Link>

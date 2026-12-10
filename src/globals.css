@@ -51,6 +51,17 @@
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight;
+    text-wrap: balance;
+  }
+  p, li {
+    overflow-wrap: break-word;
+  }
+  /* Visible keyboard focus everywhere by default. Components that set their
+     own ring (focus-visible:outline-none + ring-*) keep theirs: utility
+     classes outrank this element rule. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
 

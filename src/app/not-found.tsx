@@ -19,13 +19,25 @@ export default function NotFound() {
             That page has already done its final bow. The course is still here, though.
           </p>
         </div>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium text-sm hover:bg-primary/90 transition-all shadow-md shadow-primary/15 hover:-translate-y-0.5"
-        >
-          {SITE_NAME}
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium text-sm hover:bg-primary/90 transition-all shadow-md shadow-primary/15 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
+          >
+            Go to the {SITE_NAME} homepage
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/#curriculum"
+            className="inline-flex items-center gap-2 border border-border bg-card/70 text-foreground/80 px-6 py-3 rounded-xl font-medium text-sm hover:border-primary/25 hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
+          >
+            Browse the curriculum
+          </Link>
+        </div>
+        <p className="text-xs text-muted-foreground/70">
+          Looking for something specific? Try the{" "}
+          <Link href="/guides" className="text-primary hover:underline">free audition guides</Link>.
+        </p>
       </div>
     </div>
   );

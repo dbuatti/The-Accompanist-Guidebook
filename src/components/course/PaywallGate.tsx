@@ -86,7 +86,7 @@ export default function PaywallGate({ hasSession }: { hasSession: boolean }) {
               <div className="space-y-4 pt-1">
                 {included.map((item) => (
                   <div key={item.title} className="flex items-start gap-4 p-4 rounded-2xl bg-card border border-border/40">
-                    <div className="w-10 h-10 rounded-xl bg-primary/8 flex items-center justify-center border border-primary/10 shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-primary/[0.08] flex items-center justify-center border border-primary/10 shrink-0">
                       <item.icon className="w-4 h-4 text-primary" />
                     </div>
                     <div>

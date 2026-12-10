@@ -26,8 +26,15 @@ export default function CurriculumNav({
     setOpenModules((prev) => ({ ...prev, [slug]: !prev[slug] }));
   };
 
+  useEffect(() => {
+    if (!currentLessonSlug) return;
+    document
+      .getElementById(`curriculum-lesson-${currentLessonSlug}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [currentLessonSlug]);
+
   return (
-    <div className="flex flex-col h-full min-h-0">
+    <nav aria-label="Course curriculum" className="flex flex-col h-full min-h-0">
       <div className="p-4 border-b border-border/20 shrink-0">
         <div className="flex items-center gap-2 text-primary">
           <Layers className="w-4 h-4" />
@@ -73,7 +80,14 @@ export default function CurriculumNav({
                           {formatModuleTitle(module)}
                         </Link>
                         <div className="mt-1.5 flex items-center gap-2">
-                          <div className="flex-1 h-1 rounded-full bg-primary/10 overflow-hidden">
+                          <div
+                            role="progressbar"
+                            aria-valuemin={0}
+                            aria-valuemax={lessons.length}
+                            aria-valuenow={done}
+                            aria-label={`${formatModuleTitle(module)} progress: ${done} of ${lessons.length} lessons complete`}
+                            className="flex-1 h-1 rounded-full bg-primary/10 overflow-hidden"
+                          >
                             <div className="h-full rounded-full bg-primary/60 transition-all" style={{ width: `${pct}%` }} />
                           </div>
                           <span className="text-[10px] text-muted-foreground/70 tabular-nums shrink-0">
@@ -91,7 +105,9 @@ export default function CurriculumNav({
                           return (
                             <Link
                               key={lesson.id}
+                              id={`curriculum-lesson-${lesson.slug}`}
                               href={`/modules/${module.slug}/${lesson.slug}`}
+                              aria-current={active ? "page" : undefined}
                               className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none ${
                                 active
                                   ? "bg-primary text-primary-foreground"
@@ -109,7 +125,10 @@ export default function CurriculumNav({
                               >
                                 {completed ? <CheckCircle2 className="w-3 h-3" /> : i + 1}
                               </span>
-                              <span className="truncate flex-1 min-w-0">{lesson.title}</span>
+                              <span className="truncate flex-1 min-w-0">
+                                {lesson.title}
+                                {completed && <span className="sr-only"> (completed)</span>}
+                              </span>
                             </Link>
                           );
                         })}
@@ -154,6 +173,6 @@ export default function CurriculumNav({
           </button>
         </div>
       )}
-    </div>
+    </nav>
   );
 }

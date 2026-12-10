@@ -5,7 +5,7 @@ import { useParams, usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, LogOut, Menu, Settings, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,7 +32,7 @@ export default function ModuleReadingLayout({ children }: { children: React.Reac
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <Link
             href="/modules"
-            className="p-2 -ml-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-accent/20 transition-colors shrink-0"
+            className="inline-flex min-w-11 min-h-11 items-center justify-center -ml-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-accent/20 transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
             aria-label="Back to all modules"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -57,6 +57,7 @@ export default function ModuleReadingLayout({ children }: { children: React.Reac
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[min(22rem,calc(100vw-2rem))] p-0 flex flex-col gap-0 overflow-hidden">
+              <SheetTitle className="sr-only">Course curriculum</SheetTitle>
               <div
                 onClick={(e) => {
                   if ((e.target as HTMLElement).closest("a")) setSheetOpen(false);
@@ -71,7 +72,7 @@ export default function ModuleReadingLayout({ children }: { children: React.Reac
           {session ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground">
+                <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground min-h-11" aria-label="Account menu">
                   <Settings className="w-4 h-4" />
                   <span className="hidden sm:inline">Account</span>
                 </Button>
@@ -112,8 +113,8 @@ export default function ModuleReadingLayout({ children }: { children: React.Reac
       </header>
 
       <div className="flex-1 flex overflow-hidden">
-        <div className="flex-1 overflow-y-auto">{children}</div>
-        <aside className="hidden lg:flex w-[21rem] border-l border-border/30 shrink-0 flex-col bg-card/40">
+        <div id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto outline-none">{children}</div>
+        <aside aria-label="Course curriculum" className="hidden lg:flex w-[21rem] border-l border-border/30 shrink-0 flex-col bg-card/40">
           <CurriculumNav moduleSlug={moduleSlug} currentLessonSlug={currentLessonSlug} />
         </aside>
       </div>

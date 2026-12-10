@@ -176,7 +176,7 @@ export default function WelcomePage() {
         <div className="absolute inset-0 sheet-music-texture pointer-events-none" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[700px] rounded-full bg-primary/[0.04] blur-3xl pointer-events-none" />
 
-        <main className="relative z-10 flex-1">
+        <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 outline-none">
         {/* Hero */}
         <div className="max-w-4xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-4 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/[0.06] border border-primary/10 text-primary text-[11px] font-semibold uppercase tracking-[0.15em]">
@@ -259,7 +259,14 @@ export default function WelcomePage() {
 
             {totalLessons > 0 && (
               <div className="mt-8 flex items-center gap-3 max-w-xs mx-auto">
-                <div className="flex-1 h-1.5 rounded-full bg-primary/10 overflow-hidden">
+                <div
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={totalLessons}
+                  aria-valuenow={completedLessons}
+                  aria-label={`Course progress: ${completedLessons} of ${totalLessons} lessons complete`}
+                  className="flex-1 h-1.5 rounded-full bg-primary/10 overflow-hidden"
+                >
                   <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${pct}%` }} />
                 </div>
                 <span className="text-[11px] font-medium text-muted-foreground whitespace-nowrap">

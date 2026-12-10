@@ -21,7 +21,9 @@ export default function ModulesPage() {
   return (
     <div className="min-h-dvh bg-background">
       <CourseHeader session={session} isAdmin={isAdmin} onLogout={logout} active="modules" />
-      <CurriculumView />
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <CurriculumView />
+      </main>
     </div>
   );
 }
