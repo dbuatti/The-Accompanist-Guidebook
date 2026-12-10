@@ -65,7 +65,9 @@ describe("PaywallGate", () => {
   it("mentions a session refresh hint when the user has just purchased", () => {
     render(<PaywallGate hasSession={true} />);
 
-    expect(screen.getByText(/or try refreshing if you just purchased/i)).toBeInTheDocument();
+    expect(screen.getByText(/refresh this page/i)).toBeInTheDocument();
+    // Already signed in: a "Sign In" button would just loop back to sign-in.
+    expect(screen.queryByRole("link", { name: "Sign In" })).not.toBeInTheDocument();
   });
 
   it("links the support email for purchase issues", () => {

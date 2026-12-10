@@ -63,21 +63,31 @@ export default async function PreviewPage({ params }: { params: Params }) {
             </div>
             <span className="font-serif font-bold text-primary text-base sm:text-lg tracking-tight whitespace-nowrap">{SITE_NAME}</span>
           </Link>
-          <a
-            href={primaryHref}
-            target={buyExternal ? "_blank" : undefined}
-            rel={buyExternal ? "noopener noreferrer" : undefined}
-            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-3 sm:px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap hover:bg-primary/90 transition-all"
-          >
-            <span className="sm:hidden">Get access</span>
-            <span className="hidden sm:inline">Get the full course</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Main" className="hidden md:flex items-center gap-3">
+              <Link href="/guides" className="text-sm text-foreground/70 hover:text-primary transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none">
+                Free guides
+              </Link>
+              <Link href="/auth/sign-in" className="text-sm text-foreground/70 hover:text-primary transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none">
+                Sign in
+              </Link>
+            </nav>
+            <a
+              href={primaryHref}
+              target={buyExternal ? "_blank" : undefined}
+              rel={buyExternal ? "noopener noreferrer" : undefined}
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-3 sm:px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap hover:bg-primary/90 transition-all focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
+            >
+              <span className="sm:hidden">Get access</span>
+              <span className="hidden sm:inline">Get the full course</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-5 sm:px-6 py-8 sm:py-12">
-        <Link href="/#curriculum" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary mb-6">
+      <main id="main-content" tabIndex={-1} className="max-w-4xl mx-auto px-5 sm:px-6 py-8 sm:py-12 outline-none">
+        <Link href="/#curriculum" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary mb-6 rounded focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none">
           <ArrowLeft className="w-3 h-3" /> See the full curriculum
         </Link>
 
@@ -103,10 +113,14 @@ export default async function PreviewPage({ params }: { params: Params }) {
                 href={r.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-4 bg-card/40 border border-border/30 rounded-2xl hover:border-primary/20"
+                className="group flex items-center gap-3 p-4 bg-card/40 border border-border/30 rounded-2xl hover:border-primary/20 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
               >
                 <ExternalLink className="w-4 h-4 text-primary shrink-0" />
-                <span className="text-sm font-medium text-primary">{r.title}</span>
+                <span className="min-w-0">
+                  <span className="text-sm font-medium text-primary group-hover:underline">{r.title}</span>
+                  {r.description && <span className="block text-xs text-muted-foreground mt-0.5 leading-relaxed">{r.description}</span>}
+                  <span className="sr-only">(opens in new tab)</span>
+                </span>
               </a>
             ))}
           </div>
@@ -142,7 +156,15 @@ export default async function PreviewPage({ params }: { params: Params }) {
       </main>
 
       <footer className="border-t border-border/40 py-8 mt-10">
-        <p className="text-center text-[11px] text-muted-foreground">{COPYRIGHT_LINE}</p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+          <p className="text-[11px] text-muted-foreground">{COPYRIGHT_LINE}</p>
+          <nav aria-label="Footer" className="flex items-center gap-4 text-[11px] text-muted-foreground/70">
+            <Link href="/guides" className="hover:text-primary transition-colors">Free guides</Link>
+            <Link href="/auth/sign-in" className="hover:text-primary transition-colors">Sign in</Link>
+            <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
+          </nav>
+        </div>
       </footer>
     </div>
   );

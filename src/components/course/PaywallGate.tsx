@@ -47,7 +47,7 @@ export default function PaywallGate({ hasSession }: { hasSession: boolean }) {
               {SITE_NAME}
             </span>
           </Link>
-          <nav className="flex items-center gap-3">
+          <nav aria-label="Main" className="flex items-center gap-3">
             <Link
               href="/"
               className="hidden sm:inline-flex items-center gap-2 border border-border bg-card/60 hover:border-primary/25 text-foreground/80 px-4 py-2 rounded-lg font-medium text-sm transition-colors"
@@ -55,18 +55,20 @@ export default function PaywallGate({ hasSession }: { hasSession: boolean }) {
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to home
             </Link>
-            <Link
-              href="/auth/sign-in"
-              className="inline-flex items-center gap-2 border border-border bg-card/60 hover:border-primary/25 text-foreground/80 px-4 py-2 rounded-lg font-medium text-sm transition-colors"
-            >
-              Sign In
-            </Link>
+            {!hasSession && (
+              <Link
+                href="/auth/sign-in"
+                className="inline-flex items-center gap-2 border border-border bg-card/60 hover:border-primary/25 text-foreground/80 px-4 py-2 rounded-lg font-medium text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
+              >
+                Sign In
+              </Link>
+            )}
           </nav>
         </div>
       </header>
 
       {/* Main */}
-      <main className="relative z-10 flex-1 flex flex-col">
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 flex flex-col outline-none">
         <div className="max-w-5xl mx-auto w-full px-6 pt-8 sm:pt-14 pb-16">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
             {/* Left: what you get */}
@@ -165,10 +167,13 @@ export default function PaywallGate({ hasSession }: { hasSession: boolean }) {
               </div>
 
               <p className="text-xs text-muted-foreground/70 text-center mt-5">
-                Already own it?{" "}
-                <Link href="/auth/sign-in" className="text-primary hover:underline">Sign in</Link>
-                {hasSession && (
-                  <span> Or try refreshing if you just purchased.</span>
+                {hasSession ? (
+                  <span>Just purchased? Refresh this page — your access unlocks automatically.</span>
+                ) : (
+                  <>
+                    Already own it?{" "}
+                    <Link href="/auth/sign-in" className="text-primary hover:underline">Sign in</Link>
+                  </>
                 )}
                 <span className="block mt-1.5">
                   Trouble accessing your purchase?{" "}
@@ -179,8 +184,10 @@ export default function PaywallGate({ hasSession }: { hasSession: boolean }) {
           </div>
         </div>
 
-        {/* Footer */}
-        <footer className="mt-auto w-full pb-10">
+      </main>
+
+      {/* Footer */}
+      <footer className="relative z-10 mt-auto w-full pb-10">
           <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
               <Music className="w-4 h-4 text-primary/40" />
@@ -197,8 +204,7 @@ export default function PaywallGate({ hasSession }: { hasSession: boolean }) {
               {COPYRIGHT_LINE}
             </p>
           </div>
-        </footer>
-      </main>
+      </footer>
     </div>
   );
 }

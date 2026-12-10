@@ -82,7 +82,7 @@ export default async function Terms() {
         </Link>
       </header>
 
-      <main className="max-w-3xl mx-auto px-6 py-14">
+      <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-6 py-14 outline-none">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-bright mb-3">Legal</p>
         <h1 className="text-4xl font-serif font-bold text-primary mb-3">Terms of Service</h1>
         <p className="text-sm text-muted-foreground mb-10">Last updated: September 2026</p>

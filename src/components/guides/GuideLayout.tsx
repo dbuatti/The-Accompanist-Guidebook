@@ -45,7 +45,7 @@ export default function GuideLayout({
       <div className="absolute -top-24 right-[-10%] w-[420px] h-[420px] rounded-full bg-accent/[0.05] blur-3xl pointer-events-none" />
 
       {/* Nav */}
-      <header className="sticky top-0 z-30 border-b border-border/30 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+      <header className="sticky top-0 z-30 border-b border-border/30 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/75 print:hidden">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center ring-1 ring-primary/10">
@@ -55,7 +55,7 @@ export default function GuideLayout({
               {SITE_NAME}
             </span>
           </Link>
-          <nav className="flex items-center gap-3">
+          <nav aria-label="Main" className="flex items-center gap-3">
             <Link
               href="/guides"
               className="hidden sm:inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-primary transition-colors"
@@ -75,12 +75,12 @@ export default function GuideLayout({
       </header>
 
       {/* Article */}
-      <main className="relative z-10 flex-1">
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 outline-none">
         <article className="max-w-3xl mx-auto px-6 pt-10 sm:pt-16 pb-20">
           <div className="mb-8">
             <Link
               href="/guides"
-              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/70 hover:text-primary transition-colors mb-5"
+              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/70 hover:text-primary transition-colors mb-5 rounded focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none print:hidden"
             >
               <ArrowRight className="w-3 h-3 rotate-180" />
               All guides
@@ -125,7 +125,7 @@ export default function GuideLayout({
               <section className="grid sm:grid-cols-2 gap-6 print:grid-cols-1">
                 {checklist.map((group) => (
                   <div key={group.heading} className="rounded-2xl border border-border/60 bg-card/50 p-6">
-                    <p className="text-sm font-serif font-bold text-primary mb-4">{group.heading}</p>
+                    <h3 className="text-sm font-serif font-bold text-primary mb-4">{group.heading}</h3>
                     <ul className="space-y-3">
                       {group.items.map((item) => (
                         <li key={item} className="flex items-start gap-3 text-sm text-foreground/75 leading-snug">
@@ -161,7 +161,7 @@ export default function GuideLayout({
           </div>
 
           {/* Next action → course */}
-          <div className="mt-10 rounded-3xl border border-accent/25 bg-gradient-to-b from-accent/[0.08] to-accent/[0.03] p-7 sm:p-8 text-center overflow-hidden relative">
+          <div className="mt-10 rounded-3xl border border-accent/25 bg-gradient-to-b from-accent/[0.08] to-accent/[0.03] p-7 sm:p-8 text-center overflow-hidden relative print:hidden">
             <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-primary/[0.07] blur-3xl pointer-events-none" />
             <div className="relative">
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-primary mb-2">{nextAction.title}</h2>
@@ -181,7 +181,7 @@ export default function GuideLayout({
           </div>
 
           {/* Email capture */}
-          <div className="mt-8 rounded-3xl border border-border/60 bg-card/50 p-7 sm:p-8 text-center">
+          <div className="mt-8 rounded-3xl border border-border/60 bg-card/50 p-7 sm:p-8 text-center print:hidden">
             <h3 className="text-lg font-serif font-bold text-primary mb-2">More free, in your inbox</h3>
             <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
               One short, practical audition-prep tip per week. No spam, unsubscribe anytime.
@@ -192,13 +192,13 @@ export default function GuideLayout({
       </main>
 
       {/* Footer */}
-      <footer className="w-full pb-10 pt-6 border-t border-border/40">
+      <footer className="w-full pb-10 pt-6 border-t border-border/40 print:hidden">
         <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2">
             <Music className="w-4 h-4 text-primary/40" />
             <span className="text-[11px] text-muted-foreground/60">{SITE_NAME}</span>
           </Link>
-          <nav className="flex items-center gap-5 text-[11px] text-muted-foreground/70">
+          <nav aria-label="Footer" className="flex items-center gap-5 text-[11px] text-muted-foreground/70">
             <Link href="/guides" className="hover:text-primary transition-colors">Free guides</Link>
             <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>

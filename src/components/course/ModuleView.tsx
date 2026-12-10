@@ -32,11 +32,17 @@ export default function ModuleView({ moduleSlug }: { moduleSlug: string }) {
     return nextMod;
   })();
 
-  // Show toast when module completes
+  // Congratulate once per session per module — not on every revisit.
   useEffect(() => {
-    if (module && module.isPublished && isComplete && isLoggedIn) {
-      showSuccess("Module complete! Great work.");
+    if (!module || !module.isPublished || !isComplete || !isLoggedIn) return;
+    const key = `module-complete-toast:${module.id}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // storage unavailable (private mode): fall through and show it
     }
+    showSuccess("Module complete! Great work.");
   }, [module, isComplete, isLoggedIn]);
 
   if (!module) {
@@ -45,7 +51,7 @@ export default function ModuleView({ moduleSlug }: { moduleSlug: string }) {
         <Layers className="w-20 h-20 mb-6 opacity-15" />
         <p className="text-xl font-serif">Module not found</p>
         <p className="text-sm mt-2 text-muted-foreground/60">It may have been unpublished or moved.</p>
-        <Link href="/modules" className="mt-6 text-primary text-sm hover:underline">Back to all modules</Link>
+        <Link href="/modules" className="mt-6 text-primary text-sm hover:underline rounded focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none">Back to all modules</Link>
       </div>
     );
   }
@@ -77,7 +83,14 @@ export default function ModuleView({ moduleSlug }: { moduleSlug: string }) {
 
           {isLoggedIn && lessons.length > 0 && (
             <div className="mt-4 flex items-center gap-3 max-w-xs">
-              <div className="flex-1 h-1.5 rounded-full bg-primary/10 overflow-hidden">
+              <div
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={lessons.length}
+                aria-valuenow={done}
+                aria-label={`Module progress: ${done} of ${lessons.length} lessons complete`}
+                className="flex-1 h-1.5 rounded-full bg-primary/10 overflow-hidden"
+              >
                 <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${pct}%` }} />
               </div>
               <span className="text-[11px] font-medium text-muted-foreground shrink-0">{done}/{lessons.length}</span>
@@ -100,7 +113,7 @@ export default function ModuleView({ moduleSlug }: { moduleSlug: string }) {
               {nextModule && nextModule.lessons[0] && (
                 <Link
                   href={`/modules/${nextModule.slug}/${nextModule.lessons[0].slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3 py-1.5 text-[11px] font-semibold hover:bg-primary/90 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3 py-1.5 text-[11px] font-semibold hover:bg-primary/90 transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
                 >
                   Go to next module <ArrowRight className="w-3 h-3" />
                 </Link>
@@ -113,7 +126,7 @@ export default function ModuleView({ moduleSlug }: { moduleSlug: string }) {
       {/* Lesson list */}
       {lessons.length > 0 && (
         <div className="max-w-4xl mx-auto px-5 sm:px-8 py-6 sm:py-8">
-          <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/50 mb-4">Lessons in this module</h3>
+          <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-4">Lessons in this module</h2>
           <div className="space-y-2">
             {lessons.map((lesson, i) => {
               const lessonDone = isLessonCompleted(lesson.id);
@@ -122,7 +135,8 @@ export default function ModuleView({ moduleSlug }: { moduleSlug: string }) {
                 <Link
                   key={lesson.id}
                   href={`/modules/${module.slug}/${lesson.slug}`}
-                  className={`flex items-center gap-3 p-4 rounded-xl border transition-all hover:border-primary/20 hover:bg-card ${
+                  aria-current={isCurrent && !lessonDone ? "true" : undefined}
+                  className={`flex items-center gap-3 p-4 rounded-xl border transition-all hover:border-primary/20 hover:bg-card focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none ${
                     lessonDone
                       ? "border-border/30 bg-card/50 opacity-70"
                       : isCurrent
@@ -135,7 +149,7 @@ export default function ModuleView({ moduleSlug }: { moduleSlug: string }) {
                   }`}>
                     {lessonDone ? <CheckCircle2 className="w-3.5 h-3.5" /> : i + 1}
                   </span>
-                  <span className="text-sm text-foreground/80 flex-1 min-w-0 truncate">{lesson.title}</span>
+                  <span className="text-sm text-foreground/80 flex-1 min-w-0 truncate" title={lesson.title}>{lesson.title}</span>
                   <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground/60 shrink-0">
                     {lessonDone ? "Done" : isCurrent ? "Next up" : "Not started"}
                   </span>
@@ -151,7 +165,7 @@ export default function ModuleView({ moduleSlug }: { moduleSlug: string }) {
         <div className="max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-1 h-6 rounded-full bg-primary/30" />
-            <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground/60">Wrap-Up</h3>
+            <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground/60">Wrap-Up</h2>
           </div>
           <div className="rounded-2xl overflow-hidden shadow-lg shadow-black/5 ring-1 ring-black/5">
             <VideoPlayer url={module.wrapUpVideoUrl} onComplete={() => {}} initialTime={0} onProgress={() => {}} />

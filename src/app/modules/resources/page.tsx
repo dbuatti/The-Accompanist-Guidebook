@@ -38,7 +38,7 @@ export default function ResourcesPage() {
   return (
     <div className="min-h-dvh bg-background">
       <CourseHeader session={session} isAdmin={isAdmin} onLogout={logout} active="resources" />
-      <main className="max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
+      <main id="main-content" tabIndex={-1} className="max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-10 outline-none">
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/[0.06] border border-primary/10 text-primary text-[11px] font-semibold uppercase tracking-[0.15em]">
             <BookOpen className="w-3.5 h-3.5" />
@@ -76,6 +76,7 @@ export default function ResourcesPage() {
                     <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                       {resource.cta}
                       <ExternalLink className="w-3.5 h-3.5" />
+                      <span className="sr-only">(opens in a new tab)</span>
                     </span>
                   </div>
                 </div>

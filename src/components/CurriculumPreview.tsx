@@ -28,7 +28,29 @@ export default function CurriculumPreview() {
     };
   }, []);
 
-  if (content === null || content.length === 0) return null;
+  if (content === null) {
+    return (
+      <section id="curriculum" aria-busy="true" className="w-full py-20 sm:py-24 scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-6" aria-hidden="true">
+          <div className="h-4 w-32 bg-primary/10 rounded mx-auto mb-4 animate-pulse" />
+          <div className="h-9 w-64 bg-primary/10 rounded mx-auto mb-3 animate-pulse" />
+          <div className="h-4 w-96 max-w-full bg-muted rounded mx-auto mb-12 animate-pulse" />
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="rounded-2xl border border-border/40 bg-card/40 p-5 space-y-3">
+                <div className="h-4 w-2/3 bg-primary/10 rounded animate-pulse" />
+                <div className="h-3 w-full bg-muted rounded animate-pulse" />
+                <div className="h-3 w-5/6 bg-muted rounded animate-pulse" />
+                <div className="h-3 w-4/6 bg-muted rounded animate-pulse" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <span className="sr-only">Loading curriculum…</span>
+      </section>
+    );
+  }
+  if (content.length === 0) return null;
 
   const totalLessons = content.reduce(
     (sum, lvl) => sum + lvl.modules.reduce((s, mod) => s + mod.lessons.length, 0),
@@ -85,9 +107,9 @@ export default function CurriculumPreview() {
                       >
                         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="flex items-center justify-between gap-3 mb-3">
-                          <p className="text-sm font-serif font-semibold text-primary leading-snug">
+                          <h4 className="text-sm font-serif font-semibold text-primary leading-snug">
                             {formatModuleTitle(mod)}
-                          </p>
+                          </h4>
                           <span className="flex items-center gap-1 text-[11px] text-muted-foreground shrink-0">
                             <PlayCircle className="w-3.5 h-3.5" />
                             {mod.lessons.length}
@@ -101,7 +123,8 @@ export default function CurriculumPreview() {
                                 {isFreePreview(mod.slug, lesson.slug) ? (
                                   <Link
                                     href={previewHref({ moduleSlug: mod.slug, lessonSlug: lesson.slug })}
-                                    className="truncate text-primary font-medium hover:underline"
+                                    aria-label={`${lesson.title} (free lesson, opens preview)`}
+                                    className="truncate text-primary font-medium hover:underline rounded focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
                                   >
                                     {lesson.title}{" "}
                                     <span className="ml-1 rounded-full bg-accent/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
@@ -109,7 +132,7 @@ export default function CurriculumPreview() {
                                     </span>
                                   </Link>
                                 ) : (
-                                  <span className="truncate">{lesson.title}</span>
+                                  <span className="truncate" title={lesson.title}>{lesson.title}</span>
                                 )}
                               </li>
                             ))}

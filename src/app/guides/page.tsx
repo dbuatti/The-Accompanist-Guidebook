@@ -79,7 +79,7 @@ export default function GuidesHub() {
             </div>
             <span className="font-serif font-bold text-primary text-base sm:text-lg tracking-tight whitespace-nowrap">{SITE_NAME}</span>
           </Link>
-          <nav className="flex items-center gap-3">
+          <nav aria-label="Main" className="flex items-center gap-3">
             <Link
               href="/auth/sign-in"
               className="hidden sm:inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-primary transition-colors"
@@ -98,7 +98,7 @@ export default function GuidesHub() {
         </div>
       </header>
 
-      <main className="relative z-10 flex-1">
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 outline-none">
         <div className="max-w-3xl mx-auto px-6 pt-12 sm:pt-20 pb-20">
           <div className="text-center mb-12">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-bright mb-3">
@@ -117,7 +117,7 @@ export default function GuidesHub() {
               <Link
                 key={guide.href}
                 href={guide.href}
-                className="group flex items-start gap-5 rounded-2xl border border-border/60 bg-card/50 hover:border-primary/20 hover:shadow-md hover:shadow-primary/[0.04] hover:-translate-y-0.5 transition-all duration-200 p-6"
+                className="group flex items-start gap-5 rounded-2xl border border-border/60 bg-card/50 hover:border-primary/20 hover:shadow-md hover:shadow-primary/[0.04] hover:-translate-y-0.5 transition-all duration-200 p-6 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none"
               >
                 <div className="w-11 h-11 rounded-xl bg-primary/[0.08] border border-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary/10 transition-colors">
                   <guide.icon className="w-5 h-5" />
@@ -163,7 +163,7 @@ export default function GuidesHub() {
             <Music className="w-4 h-4 text-primary/40" />
             <span className="text-[11px] text-muted-foreground/60">{SITE_NAME}</span>
           </Link>
-          <nav className="flex items-center gap-5 text-[11px] text-muted-foreground/70">
+          <nav aria-label="Footer" className="flex items-center gap-5 text-[11px] text-muted-foreground/70">
             <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
             <a href="https://pianobackings.danielebuatti.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Backing tracks</a>
